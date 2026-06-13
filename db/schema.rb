@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_13_094834) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_13_095211) do
   create_table "posts", force: :cascade do |t|
     t.string "content"
     t.datetime "created_at", null: false
@@ -24,5 +24,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_13_094834) do
     t.string "name"
     t.decimal "price", precision: 8, scale: 2
     t.datetime "updated_at", null: false
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.date "DOB"
+    t.datetime "created_at", null: false
+    t.string "email"
+    t.string "name"
+    t.string "phone_number"
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
   end
 end
